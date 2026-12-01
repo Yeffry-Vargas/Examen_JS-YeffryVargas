@@ -8,7 +8,6 @@ const routes = {
   '/exams/questions': { tag: 'questions-editor', title: 'Preguntas del examen' },
   '/resolver/datos':  { tag: 'exam-start-view', title: 'Identificación', public: true },
   '/resolver/examen': { tag: 'exam-take-view',  title: 'Examen', public: true },
-  '/resolver/resultado': { tag: 'result-view', title: 'Resultado', public: true }
 };
 
 export function navigate(path) {
@@ -41,7 +40,8 @@ function render() {
   view.classList.add('view');
   app.append(view);
 
-  document.title = `${route.title} – Acme School`;
+  //E
+  document.title = `${route.title} - Acme School`;
   app.focus();
 }
 

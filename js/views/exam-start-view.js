@@ -3,7 +3,8 @@ import { validateStudent } from '../utils/validators.js';
 import { notify } from '../utils/notify.js';
 import { navigate } from '../router.js';
 import { getExamById } from '../services/examService.js';
-import { startAttempt } from '../services/resultService.js';
+// 2 (CAMBIO 1: un solo import de resultService, ahora incluye getResults
+import { startAttempt, getResults } from '../services/resultService.js';
 
 const FIELD_IDS = ['documento', 'nombre'];
 
@@ -90,10 +91,21 @@ class ExamStartView extends HTMLElement {
       nombre: this.$('nombre').value.trim()
     };
 
+    // Validar el formato de los datos (ya existía)
     const errors = validateStudent(data);
     this.showErrors(errors);
     if (Object.keys(errors).length) return;
 
+    // CAMBIO 2 (NUEVO): evita que la misma identificación repita el mismo examen
+    const already = getResults().some(
+      r => r.examId === this.exam.id && r.documento === data.documento
+    );
+    if (already) {
+      this.showErrors({ documento: 'Esta identificación ya presentó este examen.' });
+      return;
+    }
+
+    // Iniciar el intento (ya existía, ahora queda UNA sola vez y al final)
     startAttempt(this.exam, data);
     navigate('/resolver/examen');
   }

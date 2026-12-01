@@ -24,6 +24,7 @@ export function createExam(data) {
     minutos: Number(data.minutos),
     porcentajeAprobacion: Number(data.porcentajeAprobacion),
     descripcion: data.descripcion,
+    subjectId: data.subjectId || '',
     preguntas: []
   };
   set(KEYS.EXAMS, [...getExams(), exam]);
@@ -41,7 +42,9 @@ export function updateExam(id, data) {
     titulo: data.titulo,
     minutos: Number(data.minutos),
     porcentajeAprobacion: Number(data.porcentajeAprobacion),
-    descripcion: data.descripcion
+    descripcion: data.descripcion,
+    descripcion: data.descripcion,
+    subjectId: data.subjectId || '' 
   };
   set(KEYS.EXAMS, exams);
   return exams[index];

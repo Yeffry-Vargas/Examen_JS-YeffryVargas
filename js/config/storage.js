@@ -7,7 +7,9 @@ export const KEYS = {
   EXAMS: 'exams',
   RESULTS: 'results',
   SESSION: 'session',
-  ATTEMPT: 'attempt'
+  ATTEMPT: 'attempt',
+  //E
+  SUBJECTS: 'subjects'
 };
 
 export function get(key, fallback = null) {
@@ -40,10 +42,12 @@ export async function initStorage() {
       email: 'admin@acme.com',
       telefono: '3000000000',
       cargo: 'Administrativo',
-      passwordHash: await hashPassword('Admin123*')
+      passwordHash: await hashPassword('Admin123*'),
     }]);
   }
   if (get(KEYS.EXAMS) === null) set(KEYS.EXAMS, []);
   if (get(KEYS.RESULTS) === null) set(KEYS.RESULTS, []);
+  //E
+  if (get(KEYS.SUBJECTS) === null) set(KEYS.SUBJECTS, []);
 }
 

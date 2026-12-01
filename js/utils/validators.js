@@ -74,3 +74,23 @@ export function validateStudent(data) {
   }
   return errors;
 }
+
+//E
+export function validateSubject(data) {
+  const errors = {};
+  const creditos = Number(data.creditos);
+
+  if (!/^[A-Za-z0-9-]{2,15}$/.test(data.codigo)) {
+    errors.codigo = 'Entre 2 y 15 caracteres: letras, números o guion.';
+  }
+  if (data.nombre.length < 3) {
+    errors.nombre = 'El nombre debe tener minimo 3 caracteres.';
+  }
+  if (data.descripcion.length < 5) {
+    errors.descripcion = 'Describe la asignatura (mínimo 5 caracteres).';
+  }
+  if (!Number.isInteger(creditos) || creditos < 1 || creditos > 20) {
+    errors.creditos = 'Escribe un número entero entre 1 y 20.';
+  }
+  return errors;
+}

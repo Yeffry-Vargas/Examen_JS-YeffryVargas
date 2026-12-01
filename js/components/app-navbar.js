@@ -63,6 +63,8 @@ class AppNavbar extends HTMLElement {
           ${logged ? `
             ${this.link('/users', 'Usuarios')}
             ${this.link('/exams', 'Exámenes')}
+            ${this.link('/users', 'Usuarios')}
+            ${this.link('/asign', 'Asignaturas')}
             <span class="user"></span>
             <button type="button" id="logout">Salir</button>
           ` : this.link('/login', 'Ingresar')}
